@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gato Matemático</title>
+  <meta name="description" content="Gato Matemático - interaktywny wyścig kotków online. Wylosuj zwycięzcę w radosnej i płynnej symulacji ogrodowej!">
+  <meta name="keywords" content="losowanie, wyścig kotków, gato matematico, narzędzie do losowania">
+  <meta name="author" content="Rostyslav Slobodian i Konrad Orłowski">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.jpg">
+</head>
+<body>
+
+  <header class="topbar">
+    <img class="logo" src="logo.jpg" alt="Kot matematyk w okularach">
+    <div class="title-group">
+      <h1>Gato Matemático</h1>
+      <div class="h2">Wykonano przez Rostyslava Slobodiana i Konrada Orłowskiego 1TA dla Pani Kasi</div>
+    </div>
+    <div class="topbar-actions">
+      <button id="lang-pl">PL</button>
+      <button id="lang-es">ES</button>
+      <button id="fullscreen" aria-label="Pełny ekran" title="Pełny ekran">⛶</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <strong data-i18n="hint"></strong>
+      <textarea id="input" data-i18n-ph="placeholder"></textarea>
+      <div class="row auto-add-row">
+        <label for="auto-count">Dodaj numery 1–100:</label>
+        
+        <input id="auto-count" type="number" min="1" max="100" aria-label="Liczba numerów do dodania">
+        <button id="auto-add">Dodaj</button>
+      </div>
+      <div class="row">
+        <button id="add" data-i18n="add"></button>
+        <button id="clear" data-i18n="clear"></button>
+        <span class="entries-badge"><span data-i18n="entries"></span>: <b id="count"></b></span>
+      </div>
+      <p class="error" id="error"></p>
+      <p class="warning" id="warning"></p>
+      <ul id="list"></ul>
+      <button class="primary" id="start" data-i18n="start"></button>
+    </section>
+
+    <section class="race-column">
+      <div class="stage" id="stage">
+        <div class="sun"></div>
+        <div class="layer" data-scene="clouds" data-speed="0.08"></div>
+        <div class="layer" data-scene="hills" data-speed="0.18"></div>
+        <div class="layer" data-scene="trees" data-speed="0.38"></div>
+        <div class="layer" data-scene="fence" data-speed="0.72"></div>
+        <div class="layer" data-scene="lawn" data-speed="1"></div>
+        
+        <div class="world" id="world">
+          <div class="startline" id="startline"><span>START</span></div>
+          <div class="finish" id="finish"><span>META</span></div>
+        </div>
+        
+        <div class="layer" data-scene="front" data-speed="1.35"></div>
+      </div>
+
+      <div class="hud">
+        <div class="progress">
+          <div class="prowadzi_full">🐾 <span data-i18n="leader" id="prowadzi_text"></span>: <b id="leader">–</b></div>
+          <div class="bar"><i id="bar"></i></div>
+        </div>
+        <div class="results">
+          <h3 data-i18n="results"></h3>
+          <ol id="ranking"><li class="placeholder" data-i18n="resultsWait"></li></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="countdown-overlay"><div id="countdown"></div></div>
+  
+  <div class="overlay" id="winner-overlay">
+    <div class="modal">
+      <div class="winner-cat" id="winner-cat"></div>
+      <div class="winner-subtitle">👑 <span data-i18n="winner"></span></div>
+      <h2 id="winner-name"></h2>
+      <div class="row center">
+        <button class="primary" id="again" data-i18n="again"></button>
+        <button id="remove" data-i18n="removeWinner"></button>
+        <button id="close" data-i18n="close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
