@@ -5,7 +5,7 @@ const RACE_TIME = 16000; // Nieco spokojniejsze, bardziej zrównoważone tempo w
 const TRACK_LENGTH = 5000;
 const START_X = 160;
 
-const FIREBASE_DB_URL = "https://ТВОЙ-ПРОЕКТ-default-rtdb.firebaseio.com";
+const FIREBASE_DB_URL = "https://gato-matematico-default-rtdb.europe-west1.firebasedatabase.app";
 const CONFIG_PATH = ""; // np. "config" lub zostaw "" jeśli dane są w głównym węźle
 
 const CAT_THEMES = [
